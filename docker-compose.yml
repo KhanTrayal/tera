@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  nostr-relay:
+    image: scsibug/nostr-rs-relay:latest
+    container_name: tera-nostr-relay
+    ports:
+      - "8080:8080"
+    environment:
+      - RUST_LOG=info
+    volumes:
+      - relay-data:/usr/src/app/db
+    restart: unless-stopped
+
+volumes:
+  relay-data:
